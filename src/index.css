@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@layer components {
+  .nav-links {
+    @apply hover:text-blue-600 transition-colors;
+  }
+}
