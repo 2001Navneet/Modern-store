@@ -1,15 +1,12 @@
-import Categories from "./components/Categories";
-import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
-import Products from "./components/Products/Products";
+import Home from "./pages/Home";
+import ProductsPage from "./pages/ProductsPage";
 function App() {
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <Categories />
-      <Products />
-    </>
-  );
+<>
+<Home />;
+<ProductsPage/>
+</>
+  )
+
 }
 export default App;
