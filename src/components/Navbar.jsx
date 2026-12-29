@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -17,14 +17,14 @@ function Navbar() {
         {/* Desktop Navigation */}
         <ul className="hidden md:flex items-center gap-6">
           <li>
-            <a href="#home" className="nav-links">
+            <Link to="/" className="nav-links">
               Home
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#products" className="nav-links">
+            <Link to="/products" className="nav-links">
               Products
-            </a>
+            </Link>
           </li>
           <li>
             <a href="#categories" className="nav-links">
@@ -40,12 +40,12 @@ function Navbar() {
 
         {/* Cart and Hamburger */}
         <div className="flex items-center gap-4">
-          <a
-            href="#cart"
+          <Link
+            to="/cart"
             className="text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
           >
             Cart
-          </a>
+          </Link>
 
           <button
             className="md:hidden text-2xl"

@@ -1,20 +1,25 @@
-import { useState, useEffect } from "react";
-import { fetchProducts } from "../../services/productsService";
+import { useState } from "react";
+import { useProducts } from "../../context/ProductContext";
 import ProductCard from "./ProductCard";
 import { getPriceRange } from "../../utils/priceUtils";
+
 function Products() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // Consume shared product data from ProductsContext
+  const { products, loading, error } = useProducts();
+
+  // Local UI states
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortOrder, setSortOrder] = useState("default");
   const [searchItem, setSearchItem] = useState("");
   const [selectedMinPrice, setSelectedMinPrice] = useState(null);
   const [selectedMaxPrice, setSelectedMaxPrice] = useState(null);
+
   const { minPrice, maxPrice } = getPriceRange(products);
+
   // Price range filtering
   const priceMin = selectedMinPrice ?? minPrice;
   const priceMax = selectedMaxPrice ?? maxPrice;
+
   // Category filtering
   let filteredProducts = products;
 
@@ -29,20 +34,6 @@ function Products() {
     ...new Set(products.map((product) => product.category)),
   ];
 
-  // Fetch products
-  useEffect(() => {
-    fetchProducts()
-      .then((data) => {
-        setProducts(data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
-
   if (loading) return <p>Loading Products...</p>;
   if (error) return <p>Error: {error}</p>;
 
@@ -50,13 +41,14 @@ function Products() {
   let searchedProducts = filteredProducts.filter((product) =>
     product.name.toLowerCase().includes(searchItem.toLowerCase())
   );
+
   // Price range filtering
   const priceFilteredProducts = searchedProducts.filter(
     (product) =>
       product.priceCents >= priceMin && product.priceCents <= priceMax
   );
+
   // Sorting functionality
-  // let sortedProducts = [...searchedProducts];
   let sortedProducts = [...priceFilteredProducts];
 
   if (sortOrder === "lowToHigh") {
@@ -110,17 +102,17 @@ function Products() {
         <option value="lowToHigh">Price: Low to High</option>
         <option value="highToLow">Price: High to Low</option>
       </select>
-      {/* price range sorting */}
+
       {/* Price Range */}
       <div className="flex flex-col gap-2 w-full sm:w-64">
         <label className="text-sm font-semibold text-gray-700">
           Price Range
-          {/* Selected Price Range */}
-          <div className="flex justify-between items-center text-sm font-semibold text-gray-700">
-            <span>Min: ${(priceMin / 100).toFixed(2)}</span>
-            <span>Max: ${(priceMax / 100).toFixed(2)}</span>
-          </div>
         </label>
+
+        <div className="flex justify-between items-center text-sm font-semibold text-gray-700">
+          <span>Min: ₹{(priceMin / 100).toFixed(2)}</span>
+          <span>Max: ₹{(priceMax / 100).toFixed(2)}</span>
+        </div>
 
         <input
           type="range"
@@ -132,7 +124,7 @@ function Products() {
           }
           className="w-full accent-gray-900 cursor-pointer"
         />
-        {/* Maximum Price*/}
+
         <input
           type="range"
           min={minPrice}
@@ -143,22 +135,24 @@ function Products() {
           }
           className="w-full accent-gray-900 cursor-pointer"
         />
+
         <button
           onClick={() => {
             setSelectedMinPrice(null);
             setSelectedMaxPrice(null);
           }}
           className="px-4 py-2 mt-2 text-sm font-semibold
-    text-gray-700 bg-white
-    border border-gray-300 rounded-lg
-    shadow-sm
-    hover:bg-gray-900 hover:text-white hover:border-gray-900
-    active:scale-95
-    transition-all duration-200"
+            text-gray-700 bg-white
+            border border-gray-300 rounded-lg
+            shadow-sm
+            hover:bg-gray-900 hover:text-white hover:border-gray-900
+            active:scale-95
+            transition-all duration-200"
         >
           Reset Price
         </button>
       </div>
+
       {/* Product heading and count */}
       <h2 className="text-2xl font-bold mb-4">Our Products</h2>
 
