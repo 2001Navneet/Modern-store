@@ -4,3 +4,6 @@
     @apply hover:text-blue-600 transition-colors;
   }
 }
+::-webkit-scrollbar {
+  display: none;
+}

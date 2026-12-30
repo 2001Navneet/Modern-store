@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const { cart } = useCart();
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
   return (
-    <header className="bg-white shadow-md">
+    <header className="bg-white shadow-md sticky top-0 z-50 ">
       <nav
         aria-label="Main navigation"
         className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between"
@@ -42,9 +44,12 @@ function Navbar() {
         <div className="flex items-center gap-4">
           <Link
             to="/cart"
-            className="text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            className="relative text-white bg-slate-900 px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors"
           >
             Cart
+            <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-xs font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center shadow-sm">
+              {totalItems}
+            </span>
           </Link>
 
           <button
