@@ -9,7 +9,9 @@ function ProductCard({ product }) {
         <img src={image} alt={name} className="w-full h-52 object-contain" />
         <h2 className=" font-bold text-base line-clamp-1">{name}</h2>
         <p className="text-sm text-gray-500 line-clamp-2">{description}</p>
-        <p className="text-lg font-bold">${(priceCents / 100).toFixed(2)}</p>
+        <p className="text-lg font-bold">
+          rupee{(priceCents / 100).toFixed(2)}
+        </p>
       </Link>
       <button
         onClick={() => addToCart(product)}
