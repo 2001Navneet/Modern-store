@@ -6,6 +6,7 @@ import { ProductsProvider } from "./context/ProductContext";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckOutPage";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
+import AboutPage from "./pages/AboutPage";
 function App() {
   return (
     <BrowserRouter>
@@ -20,6 +21,7 @@ function App() {
             path="/order-confirmation"
             element={<OrderConfirmationPage />}
           />
+          <Route path="/about" element={<AboutPage />} />
         </Routes>
       </ProductsProvider>
     </BrowserRouter>
