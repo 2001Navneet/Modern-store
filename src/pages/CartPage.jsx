@@ -133,9 +133,12 @@ function CartPage() {
                 </span>
               </div>
 
-              <button className="w-full bg-gray-900 text-white py-3.5 rounded-xl font-bold hover:bg-gray-700 active:scale-[0.98] transition-all shadow-md">
+              <Link
+                to="/checkout"
+                className=" text-center px-1 w-full bg-gray-900 text-white py-3.5 rounded-xl font-bold hover:bg-gray-700 active:scale-[0.98] transition-all shadow-md"
+              >
                 Proceed to Checkout
-              </button>
+              </Link>
 
               <p className="text-xs text-center text-gray-400 mt-4">
                 Secure checkout · Easy shopping
