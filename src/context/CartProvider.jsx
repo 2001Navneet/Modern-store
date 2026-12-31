@@ -16,6 +16,10 @@ export function CartProvider({ children }) {
       setCart((prevCart) => [...prevCart, { ...product, quantity: 1 }]);
     }
   }
+  //clear cart function
+  function clearCart() {
+    setCart([]);
+  }
   //function to remove the product from the cart
   function removeFromCart(id) {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
@@ -45,6 +49,7 @@ export function CartProvider({ children }) {
         increaseQuantity,
         decreaseQuantity,
         removeFromCart,
+        clearCart,
       }}
     >
       {children}

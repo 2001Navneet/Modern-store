@@ -2,16 +2,46 @@ import { useCart } from "../hooks/useCart";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { checkoutSchema } from "../schemas/checkoutSchema";
+import { useNavigate } from "react-router-dom";
 function CheckoutPage() {
+  const navigate = useNavigate();
+
   // Get cart data from Cart Context
-  const { cart } = useCart();
+  const { cart, clearCart } = useCart();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: zodResolver(checkoutSchema) });
   function onSubmit(data) {
-    console.log(data);
+    const order = {
+      customer: {
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        streetAddress: data.streetAddress,
+        city: data.city,
+        state: data.state,
+        pinCode: data.pinCode,
+        country: data.country,
+      },
+
+      products: cart.map((item) => {
+        return {
+          id: item.id,
+          name: item.name,
+          quantity: item.quantity,
+          priceCents: item.priceCents,
+        };
+      }),
+
+      subtotal: subtotal,
+      shippingCost: shippingCost,
+      total: total,
+    };
+    clearCart(); // Clear the cart after placing the order
+    navigate("/order-confirmation", { state: { order } });
+    console.log(order);
   }
 
   // Calculate subtotal by multiplying product price with quantity
