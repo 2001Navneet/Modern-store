@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { checkoutSchema } from "../schemas/checkoutSchema";
 import { useNavigate } from "react-router-dom";
-function CheckoutPage() {
+function CheckOutPage() {
   const navigate = useNavigate();
 
   // Get cart data from Cart Context
@@ -330,4 +330,4 @@ function CheckoutPage() {
   );
 }
 
-export default CheckoutPage;
+export default CheckOutPage;
